@@ -20,10 +20,7 @@ fn decode(src: const u8[:], alphabet: const u8[:], width: i64, quantum: i64, pad
             if c == 13 && p < src.len && src[p] == 10 { p += 1; } row += 1; column = 1; continue;
         }
         column += 1;
-        if c == 61 {
-            if !padded || count % quantum == 0 || padding >= quantum - count % quantum { return 2; }
-            padding += 1; continue;
-        }
+        if c == 61 { return 2; }
         if padding != 0 { return 2; } let x = lookup[c]; if x < 0 { return 1; }
         last_row = row; last_col = column - 1; count += 1; v = (v << width) | x; bits += width;
         if bits >= 8 { bits -= 8; temp.push((v >> bits) as u8); v &= (1 << bits) - 1; }

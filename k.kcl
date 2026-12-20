@@ -1,6 +1,6 @@
 package {
     name = "format_hex"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0344 K 十六进制编解码 (数据格式与安全 / 文本交换)"
