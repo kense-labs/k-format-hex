@@ -1,15 +1,14 @@
-# 十六进制编解码接口草案
+# format_hex API
 
-建议导入名为 `format_hex`。以下为讨论用伪签名，未承诺 K ABI。
+Import as `format_hex`.
 
-```text
-decode_hex(input, options) -> Result
-hex_diagnostic(error) -> Diagnostic
+```k
+fn hex_diagnostic(rc: i64) -> const u8[:]
+fn encoded_len(src_len: i64) -> i64
+fn decoded_len(hex_len: i64) -> i64, bool
+fn encode_hex(src: const u8[:], upper: bool, out: u8[>..]&)
+fn decode_hex(src: const u8[:], wrapped: bool, out: u8[>..]&, line: i64&, col: i64&) -> i64
+fn is_valid_hex(src: const u8[:], wrapped: bool) -> bool
+fn encode_u64(v: u64, upper: bool, out: u8[>..]&)
+fn decode_u64(src: const u8[:]) -> u64, bool
 ```
-
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 交换记录与编码设置，首个夹具使用「为十六进制编解码构造最小有效交换记录与编码设置，调用 decode_hex。对照组覆盖空列、特殊字符及混合换行」 |
-| 成功 | 返回规范字段或编码文本，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。畸形字段返回行列信息 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |

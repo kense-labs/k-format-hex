@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-hex` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `encoded_len`, `decoded_len`, `is_valid_hex`, `encode_u64`, and `decode_u64`.
+
+### Changed
+- Replaced generic radix bit-shifting with direct 4-bit hex encode/decode without intermediate output allocations.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

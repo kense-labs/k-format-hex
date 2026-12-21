@@ -14,4 +14,8 @@ fn main() {
             let ok = encoded.len == 2 && encoded[0] == high && encoded[1] == low && (if mode != 2 { out[1..] == src[..] } else { out.len == 1 && row == 1 && col == 2 && rc == 1 });
             law(k, mode != 2, rc == 0, ok); k += 1;
         } }
+    var uhex: u8[>..] = []; format_hex::encode_u64(0xdeadbeef01234567, false, uhex);
+    let uv, uok = format_hex::decode_u64(uhex[..]);
+    let dl, dlok = format_hex::decoded_len(uhex.len);
+    law(k, true, uok, uv == 0xdeadbeef01234567 && dlok && dl == 8 && format_hex::encoded_len(8) == 16 && format_hex::is_valid_hex(uhex[..], false));
 }
