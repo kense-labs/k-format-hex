@@ -1,1 +1,15 @@
-{"scope":"按 https://www.rfc-editor.org/rfc/rfc4648 实现十六进制大小写输出与混合大小写输入，可选跳过 CR、LF、CRLF。拒绝奇数位、非法字符和填充。返回一基行列，不接受前缀和空格。","domain":"全部 256 个字节以商余数生成独立预期，分别测试连续、跨换行及非法低位输入，核对失败保留和行列。另测 foobar、奇数位、UTF-8、分隔符、零字节及往返。","mutant":["4, 2, false, true, wrapped","4, 2, false, true, false"]}
+{
+  "scope": "按 https://www.rfc-editor.org/rfc/rfc4648 实现十六进制大小写输出与混合大小写输入，可选跳过 CR、LF、CRLF。拒绝奇数位、非法字符和填充。返回一基行列，不接受前缀和空格。",
+  "domain": "全部 256 个字节以商余数生成独立预期，分别测试连续、跨换行及非法低位输入，核对失败保留和行列。另测 foobar、奇数位、UTF-8、分隔符、零字节及往返。",
+  "mutant": [
+    "    var hi: u8 = 0;\n    let n = src.len;\n    var i: i64 = 0;\n    while i >= 0 && i < n {\n        let c = src[i];\n        i += 1;\n        if wrapped && (c == 10 || c == 13) {",
+    "    var hi: u8 = 0;\n    let n = src.len;\n    var i: i64 = 0;\n    while i >= 0 && i < n {\n        let c = src[i];\n        i += 1;\n        if false && (c == 10 || c == 13) {"
+  ],
+  "verifiedBounds": {
+    "full": 769,
+    "prefix": 768,
+    "previousFull": 768,
+    "previousSource": "3dc2f6e51bf64999b23106619b22de807abb29af",
+    "preservedRowsSha256": "f9ac65d07f0a21b44f94424f8dfc04907abe3bcf5c6f2eba5d667e9f5af6c58d"
+  }
+}
